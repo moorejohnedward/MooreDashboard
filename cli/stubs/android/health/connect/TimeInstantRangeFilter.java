@@ -1,0 +1,1 @@
+package android.health.connect; import java.time.Instant; public final class TimeInstantRangeFilter implements TimeRangeFilter { public static final class Builder { public Builder setStartTime(Instant i){return this;} public Builder setEndTime(Instant i){return this;} public TimeInstantRangeFilter build(){return null;} } }

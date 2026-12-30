@@ -1,0 +1,1 @@
+package android.health.connect.datatypes; public final class HeartRateRecord extends IntervalRecord { public java.util.List<HeartRateSample> getSamples(){return null;} public static final class HeartRateSample { public long getBeatsPerMinute(){return 0;} public java.time.Instant getTime(){return null;} } }

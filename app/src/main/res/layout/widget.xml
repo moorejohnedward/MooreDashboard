@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The weights are the row shares of Board.java: change both together. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:clipToOutline="true" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/board" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:weightSum="100">
+        <FrameLayout android:id="@+id/tapRefresh" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="7" android:contentDescription="Refresh" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="27" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="9" android:baselineAligned="false" android:orientation="horizontal" android:weightSum="100">
+            <FrameLayout style="@style/Side" />
+            <TextClock android:id="@+id/clock0" style="@style/Clock" android:timeZone="America/New_York" />
+            <TextClock android:id="@+id/clock1" style="@style/Clock" android:timeZone="America/Chicago" />
+            <TextClock android:id="@+id/clock2" style="@style/Clock" android:timeZone="America/Denver" />
+            <TextClock android:id="@+id/clock3" style="@style/Clock" android:timeZone="America/Los_Angeles" />
+            <TextClock android:id="@+id/clock4" style="@style/Clock" android:timeZone="America/Anchorage" />
+            <TextClock android:id="@+id/clock5" style="@style/Clock" android:timeZone="Pacific/Honolulu" />
+            <FrameLayout style="@style/Side" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="11" android:baselineAligned="false" android:orientation="horizontal" android:weightSum="100">
+            <FrameLayout style="@style/Side" />
+            <FrameLayout android:id="@+id/tapWarn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="96" android:contentDescription="Open weather warnings" />
+            <FrameLayout style="@style/Side" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="13" android:baselineAligned="false" android:orientation="horizontal" android:weightSum="100">
+            <FrameLayout style="@style/Side" />
+            <FrameLayout android:id="@+id/tapVolcano" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="48" android:contentDescription="Open volcano updates" />
+            <FrameLayout android:id="@+id/tapOcean" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="48" android:contentDescription="Open surf forecast" />
+            <FrameLayout style="@style/Side" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="21" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="12" android:baselineAligned="false" android:orientation="horizontal" android:weightSum="100">
+            <FrameLayout style="@style/Side" />
+            <FrameLayout android:id="@+id/tapSpeed" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="55.68" android:contentDescription="Test connection speed" />
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="40.32" />
+            <FrameLayout style="@style/Side" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
