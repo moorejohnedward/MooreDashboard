@@ -30,7 +30,7 @@ final class Updater {
                 String name = Phone.placeName(c, l);
                 if (name != null) Store.put(c, "place", name);
             } else {
-                Store.put(c, "elevationNote", Phone.has(c, Phone.FINE) ? "NO GPS FIX" : "SET UP IN APP");
+                Store.put(c, "elevationNote", Phone.has(c, Phone.FINE) ? "NO GPS" : "SET UP");
             }
             show(c);
             if (all || now - s.optLong("feedsAt") > FEEDS_EVERY) feeds(c, s, lat, lon, now);

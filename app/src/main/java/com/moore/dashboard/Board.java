@@ -5,7 +5,9 @@ public final class Board {
     private Board() {}
 
     // Row heights as shares of 100. res/layout/widget.xml uses the same numbers for clocks and tap areas.
-    public static final float HEAD = 7, WEATHER = 21, CLOCK_LABEL = 5, CLOCK_TIME = 9, WARN = 10, HAZARD = 16, BODY = 16, NET = 16;
+    public static final float HEAD = 8, WEATHER = 24, CLOCK_LABEL = 6, CLOCK_TIME = 11, WARN = 11, UPPER = 20, LOWER = 20;
+    /** Where the network box starts and ends, as shares of the width between the margins. */
+    public static final float NET_FROM = 0.44f, NET_TO = 0.74f;
     /** Side margin as a share of the width of 100. Also in widget.xml. */
     public static final float SIDE = 2;
 
@@ -36,12 +38,12 @@ public final class Board {
             this.h = h;
             x0 = w * SIDE / 100f;
             inner = w - 2 * x0;
-            gap = Math.min(w, h) * 0.012f;
+            gap = Math.min(w, h) * 0.014f;
         }
 
         void all(V v, String[] times) {
             p.fill(chamfer(0, 0, w, h, gap * 2.4f), GROUND);
-            float y = 0, third = inner / 3;
+            float y = 0;
             head(v, y, hh(HEAD));
             y += hh(HEAD);
             weather(v, y, hh(WEATHER));
@@ -51,18 +53,18 @@ public final class Board {
             warning(v, y, hh(WARN));
             y += hh(WARN);
             int vc = level(v.volcanoLevel);
-            cell(x0, y, third, hh(HAZARD), v.volcano == null || v.volcanoLevel == 0 ? "VOLCANO" : v.volcano.toUpperCase(), v.volcanoText == null ? "NO DATA" : v.volcanoText.toUpperCase(), null, vc, v.volcanoLevel > 0 ? vc : WHITE);
-            cell(x0 + third, y, third, hh(HAZARD), "WAVES", or(v.waves), v.wavePeriod, CYAN, WHITE);
-            cell(x0 + 2 * third, y, third, hh(HAZARD), "OCEAN TEMP", or(v.seaTemp), null, CYAN, WHITE);
-            y += hh(HAZARD);
-            cell(x0, y, third, hh(BODY), "ELEVATION", or(v.elevation), v.elevationSub, LIME, WHITE);
-            cell(x0 + third, y, third, hh(BODY), "STEPS", or(v.steps), v.stepsSub, AMBER, WHITE);
-            cell(x0 + 2 * third, y, third, hh(BODY), "HEART", or(v.heart), v.heartSub, PINK, WHITE);
-            y += hh(BODY);
-            float nh = h - y - gap, net = inner * 0.58f;
-            cell(x0, y, net, nh, (v.netKind == null ? "NETWORK" : v.netKind) + (v.netName == null ? "" : "  " + v.netName), or(v.speed), v.speedSub, CYAN, WHITE);
+            float q = inner / 4, uh = hh(UPPER);
+            cell(x0, y, q, uh, v.volcano == null || v.volcanoLevel == 0 ? "VOLCANO" : v.volcano.toUpperCase(), v.volcanoText == null ? "NO DATA" : v.volcanoText.toUpperCase(), null, vc, v.volcanoLevel > 0 ? vc : WHITE);
+            cell(x0 + q, y, q, uh, "WAVES", or(v.waves), v.wavePeriod, CYAN, WHITE);
+            cell(x0 + 2 * q, y, q, uh, "OCEAN TEMP", or(v.seaTemp), null, CYAN, WHITE);
+            cell(x0 + 3 * q, y, q, uh, "ELEV", or(v.elevation), v.elevationSub, LIME, WHITE);
+            y += uh;
+            float lh = h - y - gap, steps = inner * 0.21f, net = inner * NET_FROM, bat = inner * NET_TO;
+            cell(x0, y, steps, lh, "STEPS", or(v.steps), v.stepsSub, AMBER, WHITE);
+            cell(x0 + steps, y, net - steps, lh, "HEART", or(v.heart), v.heartSub, PINK, WHITE);
+            cell(x0 + net, y, bat - net, lh, v.netName != null ? v.netName : v.netKind != null ? v.netKind : "NETWORK", or(v.speed), v.speedSub, CYAN, WHITE);
             int bc = v.batteryPct < 0 ? GRAY : v.charging ? LIME : v.batteryPct <= 15 ? RED : v.batteryPct <= 35 ? AMBER : LIME;
-            cell(x0 + net, y, inner - net, nh, v.charging ? "FULL IN" : "BATTERY", or(v.battery), v.batterySub, bc, WHITE);
+            cell(x0 + bat, y, inner - bat, lh, v.charging ? "FULL IN" : "BATTERY", or(v.battery), v.batterySub, bc, WHITE);
         }
 
         void head(V v, float y, float rh) {
@@ -118,6 +120,11 @@ public final class Board {
         }
 
         void cell(float x, float y, float cw, float ch, String label, String value, String sub, int accent, int ink) {
+            if (value.equals("--") && sub != null) {   // no reading: say why, in full size
+                value = sub;
+                sub = null;
+                ink = SOFT;
+            }
             panel(x, y, cw, ch, PANEL);
             float left = x + gap * 1.8f, right = x + cw - gap * 1.8f, room = right - left, ls = ch * 0.20f, ss = ch * 0.175f, base = y + ch * 0.35f;
             float sw = sub == null ? 0 : Math.min(room * 0.52f, p.measure(sub, ss, true));

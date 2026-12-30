@@ -117,9 +117,9 @@ final class Phone {
         } catch (Exception | LinkageError e) {
             // before Android 14: the raw height, marked as rough
         }
-        String source = sea ? "GPS" : "GPS ROUGH";
+        String source = sea ? "GPS" : "ROUGH";
         try {
-            if ((Boolean) Location.class.getMethod("hasVerticalAccuracy").invoke(l)) source += " \u00B1" + Math.round((Float) Location.class.getMethod("getVerticalAccuracyMeters").invoke(l) * 3.28084) + " FT";
+            if ((Boolean) Location.class.getMethod("hasVerticalAccuracy").invoke(l) && sea) source = "\u00B1" + Math.round((Float) Location.class.getMethod("getVerticalAccuracyMeters").invoke(l) * 3.28084) + " FT";
         } catch (Exception | LinkageError e) {
             // no accuracy to tell
         }

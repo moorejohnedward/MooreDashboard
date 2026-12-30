@@ -56,7 +56,7 @@ public class DashWidget extends AppWidgetProvider {
         boolean wide = dm.widthPixels > dm.heightPixels;
         int wdp = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), hdp = o.getInt(wide ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
         if (wdp <= 0) wdp = 370;
-        if (hdp <= 0) hdp = 370;
+        if (hdp <= 0) hdp = 285;
         float w = wdp * dm.density, h = hdp * dm.density;
         // Android refuses pictures that hold more than 1.5 screens.
         double scale = Math.min(1, Math.sqrt(1.1 * dm.widthPixels * dm.heightPixels / (w * h)));

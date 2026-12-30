@@ -75,19 +75,20 @@ public class Preview {
         is(v.volcano, "Kilauea"); is(v.volcanoLevel, 2); is(v.waves, "3.3 FT"); is(v.wavePeriod, "12 SEC"); is(v.seaTemp, "78\u00B0F"); is(v.sunrise, "0654"); is(v.sunset, "1755"); is(v.battery, "14 H 32 M"); is(v.speed, "118 MBPS");
         // On another network the old test result must not show.
         s.getJSONObject("net").put("id", "x");
-        is(Words.view(s, now, z).speed, "866 MBPS LINK");
+        is(Words.view(s, now, z).speed, "866 MBPS");
         // Old alerts must read as unknown, never as "none".
         is(Words.view(s, now + 4 * 3600000L, z).warnLevel, -1);
         is(Words.view(s, now + 4 * 3600000L, z).stale, "WEATHER AS OF 0805");
-        save(v, 1150, 1180, out + "usual.png");
-        save(v, 1150, 960, out + "square.png");
-        V n = Words.view(new JSONObject(), now, z);
-        save(n, 1150, 1180, out + "empty.png");
+        save(v, 1150, 860, out + "usual.png");
+        save(v, 1150, 740, out + "square.png");
+        V n = Words.view(new JSONObject().put("elevationNote", "NO GPS").put("health", new JSONObject().put("note", "SET UP")), now, z);
+        is(n.stepsSub, "SET UP"); is(n.elevationSub, "NO GPS");
+        save(n, 1150, 860, out + "empty.png");
         V x = v;
         x.place = "Captain Cook, Hawaii County"; x.temp = "104\u00B0F"; x.sky = "Thunderstorm"; x.humidity = "100%"; x.wind = "118 MPH"; x.windDir = "WNW"; x.warn = "Hurricane Force Wind Warning"; x.warnLevel = 3; x.warnMore = 9;
-        x.volcano = "Mauna Loa"; x.volcanoText = "Warning"; x.volcanoLevel = 3; x.waves = "28.5 FT"; x.wavePeriod = "18 SEC"; x.elevation = "13,796 FT"; x.elevationSub = "GPS \u00B1120 FT"; x.steps = "104,382"; x.stepsSub = "AT 2358"; x.heart = "188 BPM"; x.heartSub = "AT 2358";
-        x.netName = "HawaiianTelcom-Guest-Upstairs-5G"; x.speed = "1,284 MBPS"; x.speedSub = "TESTED 2358"; x.battery = "38 H 59 M"; x.batterySub = "100%"; x.batteryPct = 12; x.stale = "WEATHER AS OF 2358";
-        save(x, 1150, 1180, out + "long.png");
+        x.volcano = "Mauna Loa"; x.volcanoText = "Warning"; x.volcanoLevel = 3; x.waves = "28.5 FT"; x.wavePeriod = "18 SEC"; x.elevation = "13,796 FT"; x.elevationSub = "\u00B1120 FT"; x.steps = "104,382"; x.stepsSub = "AT 2358"; x.heart = "188 BPM"; x.heartSub = "AT 2358";
+        x.netName = "HawaiianTelcom-Guest-Upstairs-5G"; x.speed = "1,284 MBPS"; x.speedSub = "AT 2358"; x.battery = "38 H 59 M"; x.batterySub = "100%"; x.batteryPct = 12; x.stale = "WEATHER AS OF 2358";
+        save(x, 1150, 860, out + "long.png");
         is(Release.newer("1.10", "1.9"), true); is(Release.newer("1.1", "1.1"), false); is(Release.newer("1.0", "1.1"), false); is(Release.newer("2", "1.9.9"), true);
         is(Release.parse("{\"version\":\"1.2\"}").version, "1.2");
         System.out.println("all checks passed");

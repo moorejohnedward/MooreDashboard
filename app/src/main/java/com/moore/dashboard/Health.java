@@ -32,14 +32,14 @@ final class Health {
     static JSONObject read(Context c, JSONObject old, long now) throws JSONException {
         JSONObject h = old == null ? new JSONObject() : new JSONObject(old.toString());
         h.remove("note");
-        if (Build.VERSION.SDK_INT < 34) return h.put("note", "NEEDS ANDROID 14");
+        if (Build.VERSION.SDK_INT < 34) return h.put("note", "NO ACCESS");
         boolean steps = Phone.has(c, STEPS), heart = Phone.has(c, HEART);
-        if (!steps && !heart) return new JSONObject().put("note", "SET UP IN APP");
-        h.put("note", "NO DATA YET");
+        if (!steps && !heart) return new JSONObject().put("note", "SET UP");
+        h.put("note", "NO DATA");
         try {
             Reader.read(c, h, now, steps, heart);
         } catch (Exception | LinkageError e) {
-            h.put("note", "CAN'T READ");
+            h.put("note", "NO ACCESS");
         }
         return h;
     }

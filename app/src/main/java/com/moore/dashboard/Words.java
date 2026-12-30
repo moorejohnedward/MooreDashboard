@@ -109,13 +109,13 @@ public final class Words {
                 v.speed = "TESTING";
             } else if (same && t.has("mbps") && now - t.optLong("at") < 12 * HOUR) {
                 v.speed = mbps(t.optDouble("mbps"));
-                v.speedSub = "TESTED " + time(t.optLong("at"), zone);
+                v.speedSub = "AT " + time(t.optLong("at"), zone);
             } else if (same && !t.has("mbps") && now - t.optLong("at") < HOUR / 4) {
                 v.speed = "NO RESULT";
                 v.speedSub = "TAP TO RETRY";
             } else if (n.optDouble("linkMbps", 0) > 0) {
-                v.speed = mbps(n.optDouble("linkMbps")) + " LINK";
-                v.speedSub = "TAP TO TEST";
+                v.speed = mbps(n.optDouble("linkMbps"));
+                v.speedSub = "LINK";
             } else {
                 v.speed = "OFFLINE".equals(v.netKind) ? "--" : "TAP TO TEST";
             }

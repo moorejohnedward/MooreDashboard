@@ -153,8 +153,9 @@ public class MainActivity extends Activity {
         float top = Board.HEAD + Board.WEATHER + Board.CLOCK_LABEL + Board.CLOCK_TIME;
         if (y < Board.HEAD) update(true);
         else if (y > top && y < top + Board.WARN) web(warnUrl(this));
-        else if (y > top && y < top + Board.WARN + Board.HAZARD) web(x < 1 / 3f ? VOLCANO_URL : OCEAN_URL);
-        else if (y > 100 - Board.NET && x < 0.58f) speed();
+        else if (y > top && y < top + Board.WARN + Board.UPPER) {
+            if (x < 0.75f) web(x < 0.25f ? VOLCANO_URL : OCEAN_URL);
+        } else if (y > 100 - Board.LOWER && x > Board.NET_FROM && x < Board.NET_TO) speed();
     }
 
     private void web(String url) {
@@ -208,7 +209,7 @@ public class MainActivity extends Activity {
             s.append('\n');
         }
         s.append("The widget updates about every 15 minutes, and when you tap its top line. Live mode updates it each minute while the screen is on, and uses more battery.\n\n")
-                .append("Elevation: USGS is the surveyed ground height at your spot. GPS is used when you are offline.\n\n")
+                .append("Elevation: USGS is the surveyed ground height at your spot. GPS is used when you are offline, with its margin of error, such as \u00B133 FT.\n\nSpeed: LINK is the speed between the phone and the Wi-Fi router. Tap the box to test the real internet speed.\n\n")
                 .append("Steps and heart rate: in Samsung Health, open Settings, then Health Connect, and allow steps and heart rate. Heart rate is the last reading the watch synced, not a live pulse.\n\n")
                 .append("A speed test uses up to 30 MB of data.\n\n")
                 .append("Your position goes only to the weather, ocean and elevation services that need it (Open-Meteo, the National Weather Service, USGS) and to your phone's own place-name lookup. Steps and heart rate stay on this phone.");

@@ -17,7 +17,7 @@ final class BoardView extends View {
     @Override
     protected void onMeasure(int w, int h) {
         int width = MeasureSpec.getSize(w);
-        setMeasuredDimension(width, Math.round(width * 1.02f));
+        setMeasuredDimension(width, Math.round(width * 0.80f));
     }
 
     @Override
