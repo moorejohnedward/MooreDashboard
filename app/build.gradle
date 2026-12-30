@@ -7,8 +7,8 @@ android {
         applicationId "com.moore.dashboard"
         minSdk 26
         targetSdk 34
-        versionCode 2
-        versionName "1.1"
+        versionCode 3
+        versionName "1.2"
     }
     // The same key as the APK that came with this project, so that a new build installs over it. Keep moore.jks.
     signingConfigs {

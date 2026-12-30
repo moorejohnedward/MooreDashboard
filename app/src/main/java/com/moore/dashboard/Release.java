@@ -1,29 +1,21 @@
 package com.moore.dashboard;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** The newest version published on GitHub. */
+/** The newest version published in the project's download folder on GitHub. */
 final class Release {
-    static final String REPO = "moorejohnedward/MooreDashboard";
-    static final String LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
+    static final String LATEST = "https://raw.githubusercontent.com/moorejohnedward/MooreDashboard/main/download/latest.json";
+    static final String APK = "https://raw.githubusercontent.com/moorejohnedward/MooreDashboard/main/download/MooreDashboard.apk";
 
-    final String version, url;
+    final String version, url = APK;
 
-    private Release(String version, String url) {
+    private Release(String version) {
         this.version = version;
-        this.url = url;
     }
 
     static Release parse(String text) throws JSONException {
-        JSONObject r = new JSONObject(text);
-        JSONArray files = r.getJSONArray("assets");
-        for (int i = 0; i < files.length(); i++) {
-            String url = files.getJSONObject(i).getString("browser_download_url");
-            if (url.startsWith("https://github.com/" + REPO + "/") && url.endsWith(".apk")) return new Release(r.getString("tag_name").replaceFirst("^[vV]", ""), url);
-        }
-        throw new JSONException("no app file in this release");
+        return new Release(new JSONObject(text).getString("version"));
     }
 
     /** 1.10 is newer than 1.9. */

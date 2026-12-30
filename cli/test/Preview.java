@@ -89,8 +89,7 @@ public class Preview {
         x.netName = "HawaiianTelcom-Guest-Upstairs-5G"; x.speed = "1,284 MBPS"; x.speedSub = "TESTED 2358"; x.battery = "38 H 59 M"; x.batterySub = "100%"; x.batteryPct = 12; x.stale = "WEATHER AS OF 2358"; x.sun = -1;
         save(x, 1150, 1500, out + "long.png");
         is(Release.newer("1.10", "1.9"), true); is(Release.newer("1.1", "1.1"), false); is(Release.newer("1.0", "1.1"), false); is(Release.newer("2", "1.9.9"), true);
-        Release rel = Release.parse("{\"tag_name\":\"v1.2\",\"assets\":[{\"browser_download_url\":\"https://github.com/evil/x/releases/download/v1.2/x.apk\"},{\"browser_download_url\":\"https://github.com/moorejohnedward/MooreDashboard/releases/download/v1.2/MooreDashboard.apk\"}]}");
-        is(rel.version, "1.2"); is(rel.url.contains("moorejohnedward"), true);
+        is(Release.parse("{\"version\":\"1.2\"}").version, "1.2");
         System.out.println("all checks passed");
     }
 }
