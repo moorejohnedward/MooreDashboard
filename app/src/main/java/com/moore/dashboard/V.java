@@ -6,7 +6,6 @@ public class V {
     public boolean busy;
 
     public String temp, sky, humidity, wind, windDir;
-    public float windDeg = Float.NaN;
 
     /** Levels: -1 unknown, 0 normal, 1 statement/advisory, 2 watch, 3 warning. */
     public String warn;
@@ -14,9 +13,7 @@ public class V {
     public String volcano, volcanoText;
     public int volcanoLevel = -1;
 
-    public String waves, seaTemp, sunrise, sunset;
-    /** 0 at sunrise, 1 at sunset, -1 at night or unknown. */
-    public float sun = -1;
+    public String waves, wavePeriod, seaTemp, sunrise, sunset;
 
     public String elevation, elevationSub, steps, stepsSub, heart, heartSub;
 

@@ -31,8 +31,7 @@ public final class Words {
             if (w.has("humidity")) v.humidity = Math.round(w.optDouble("humidity")) + "%";
             if (w.has("windKmh")) v.wind = Math.round(w.optDouble("windKmh") * 0.621371) + " MPH";
             if (w.has("windDeg")) {
-                v.windDeg = (float) w.optDouble("windDeg");
-                v.windDir = POINTS[Math.round(v.windDeg / 22.5f) % 16];
+                v.windDir = POINTS[(int) Math.round(w.optDouble("windDeg") / 22.5) % 16];
             }
             if (now - w.optLong("at") > 2 * HOUR) v.stale = "WEATHER AS OF " + time(w.optLong("at"), zone);
         }
@@ -41,7 +40,6 @@ public final class Words {
             long rise = today(sun.optJSONArray("rise"), now, zone), set = today(sun.optJSONArray("set"), now, zone);
             if (rise > 0) v.sunrise = time(rise, zone);
             if (set > 0) v.sunset = time(set, zone);
-            if (rise > 0 && set > rise && now >= rise && now <= set) v.sun = (now - rise) / (float) (set - rise);
         }
 
         JSONObject al = fresh(s, "alerts", now, 3);
@@ -73,7 +71,8 @@ public final class Words {
 
         JSONObject sea = fresh(s, "sea", now, 12);
         if (sea != null) {
-            v.waves = String.format(Locale.US, "%.1f FT / %d SEC", sea.optDouble("heightM") * 3.28084, Math.round(sea.optDouble("period")));
+            v.waves = String.format(Locale.US, "%.1f FT", sea.optDouble("heightM") * 3.28084);
+            v.wavePeriod = Math.round(sea.optDouble("period")) + " SEC";
             if (sea.has("tempC")) v.seaTemp = degF(sea.optDouble("tempC"));
         }
 
@@ -115,8 +114,8 @@ public final class Words {
                 v.speed = "NO RESULT";
                 v.speedSub = "TAP TO RETRY";
             } else if (n.optDouble("linkMbps", 0) > 0) {
-                v.speed = mbps(n.optDouble("linkMbps"));
-                v.speedSub = "LINK / TAP TO TEST";
+                v.speed = mbps(n.optDouble("linkMbps")) + " LINK";
+                v.speedSub = "TAP TO TEST";
             } else {
                 v.speed = "OFFLINE".equals(v.netKind) ? "--" : "TAP TO TEST";
             }

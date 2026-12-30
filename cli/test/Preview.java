@@ -72,22 +72,22 @@ public class Preview {
         s.put("battery", new JSONObject().put("pct", 78).put("leftMs", 14 * 3600000L + 32 * 60000).put("at", now));
         V v = Words.view(s, now, z);
         is(v.temp, "78\u00B0F"); is(v.wind, "7 MPH"); is(v.windDir, "WSW"); is(v.warn, "High Surf Advisory"); is(v.warnMore, 1); is(v.warnLevel, 1);
-        is(v.volcano, "Kilauea"); is(v.volcanoLevel, 2); is(v.waves, "3.3 FT / 12 SEC"); is(v.sunrise, "0654"); is(v.sunset, "1755"); is(v.battery, "14 H 32 M"); is(v.speed, "118 MBPS");
+        is(v.volcano, "Kilauea"); is(v.volcanoLevel, 2); is(v.waves, "3.3 FT"); is(v.wavePeriod, "12 SEC"); is(v.seaTemp, "78\u00B0F"); is(v.sunrise, "0654"); is(v.sunset, "1755"); is(v.battery, "14 H 32 M"); is(v.speed, "118 MBPS");
         // On another network the old test result must not show.
         s.getJSONObject("net").put("id", "x");
-        is(Words.view(s, now, z).speed, "866 MBPS");
+        is(Words.view(s, now, z).speed, "866 MBPS LINK");
         // Old alerts must read as unknown, never as "none".
         is(Words.view(s, now + 4 * 3600000L, z).warnLevel, -1);
         is(Words.view(s, now + 4 * 3600000L, z).stale, "WEATHER AS OF 0805");
-        save(v, 1150, 1500, out + "usual.png");
-        save(v, 1150, 1150, out + "square.png");
+        save(v, 1150, 1180, out + "usual.png");
+        save(v, 1150, 960, out + "square.png");
         V n = Words.view(new JSONObject(), now, z);
-        save(n, 1150, 1500, out + "empty.png");
+        save(n, 1150, 1180, out + "empty.png");
         V x = v;
-        x.place = "Captain Cook, Hawaii County"; x.temp = "104\u00B0F"; x.sky = "Thunderstorm"; x.humidity = "100%"; x.wind = "118 MPH"; x.windDir = "WNW"; x.windDeg = 292; x.warn = "Hurricane Force Wind Warning"; x.warnLevel = 3; x.warnMore = 9;
-        x.volcano = "Mauna Loa"; x.volcanoText = "Warning"; x.volcanoLevel = 3; x.waves = "28.5 FT / 18 SEC"; x.elevation = "13,796 FT"; x.elevationSub = "GPS \u00B1120 FT"; x.steps = "104,382"; x.stepsSub = "AT 2358"; x.heart = "188 BPM"; x.heartSub = "AT 2358";
-        x.netName = "HawaiianTelcom-Guest-Upstairs-5G"; x.speed = "1,284 MBPS"; x.speedSub = "TESTED 2358"; x.battery = "38 H 59 M"; x.batterySub = "100%"; x.batteryPct = 12; x.stale = "WEATHER AS OF 2358"; x.sun = -1;
-        save(x, 1150, 1500, out + "long.png");
+        x.place = "Captain Cook, Hawaii County"; x.temp = "104\u00B0F"; x.sky = "Thunderstorm"; x.humidity = "100%"; x.wind = "118 MPH"; x.windDir = "WNW"; x.warn = "Hurricane Force Wind Warning"; x.warnLevel = 3; x.warnMore = 9;
+        x.volcano = "Mauna Loa"; x.volcanoText = "Warning"; x.volcanoLevel = 3; x.waves = "28.5 FT"; x.wavePeriod = "18 SEC"; x.elevation = "13,796 FT"; x.elevationSub = "GPS \u00B1120 FT"; x.steps = "104,382"; x.stepsSub = "AT 2358"; x.heart = "188 BPM"; x.heartSub = "AT 2358";
+        x.netName = "HawaiianTelcom-Guest-Upstairs-5G"; x.speed = "1,284 MBPS"; x.speedSub = "TESTED 2358"; x.battery = "38 H 59 M"; x.batterySub = "100%"; x.batteryPct = 12; x.stale = "WEATHER AS OF 2358";
+        save(x, 1150, 1180, out + "long.png");
         is(Release.newer("1.10", "1.9"), true); is(Release.newer("1.1", "1.1"), false); is(Release.newer("1.0", "1.1"), false); is(Release.newer("2", "1.9.9"), true);
         is(Release.parse("{\"version\":\"1.2\"}").version, "1.2");
         System.out.println("all checks passed");

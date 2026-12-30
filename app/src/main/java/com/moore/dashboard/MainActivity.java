@@ -49,7 +49,7 @@ public class MainActivity extends Activity {
     }
 
     static String spoken(V v) {
-        return "Temperature " + v.temp + ", " + v.sky + ". Humidity " + v.humidity + ". Wind " + v.windDir + " " + v.wind + ". Warnings: " + v.warn + ". Volcano: " + v.volcano + " " + v.volcanoText + ". Waves " + v.waves
+        return "Temperature " + v.temp + ", " + v.sky + ". Humidity " + v.humidity + ". Wind " + v.windDir + " " + v.wind + ". Warnings: " + v.warn + ". Volcano: " + v.volcano + " " + v.volcanoText + ". Waves " + v.waves + " " + v.wavePeriod + ", ocean temperature " + v.seaTemp
                 + ". Sunrise " + v.sunrise + ", sunset " + v.sunset + ". Elevation " + v.elevation + ". Steps " + v.steps + ". Heart " + v.heart + ". " + v.netKind + " " + v.netName + " " + v.speed + ". Battery " + v.batterySub + ", " + v.battery;
     }
 
@@ -153,7 +153,7 @@ public class MainActivity extends Activity {
         float top = Board.HEAD + Board.WEATHER + Board.CLOCK_LABEL + Board.CLOCK_TIME;
         if (y < Board.HEAD) update(true);
         else if (y > top && y < top + Board.WARN) web(warnUrl(this));
-        else if (y > top && y < top + Board.WARN + Board.HAZARD) web(x < 0.5f ? VOLCANO_URL : OCEAN_URL);
+        else if (y > top && y < top + Board.WARN + Board.HAZARD) web(x < 1 / 3f ? VOLCANO_URL : OCEAN_URL);
         else if (y > 100 - Board.NET && x < 0.58f) speed();
     }
 
